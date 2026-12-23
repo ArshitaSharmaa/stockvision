@@ -1,0 +1,16 @@
+[theme]
+primaryColor = "#7C4DFF"
+baseRadius = "large"
+
+[theme.light]
+backgroundColor = "#F5F0FF"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1F1147"
+
+[theme.dark]
+backgroundColor = "#120B2E"
+secondaryBackgroundColor = "#1E1545"
+textColor = "#F1EDFF"
+
+[browser]
+gatherUsageStats = false
