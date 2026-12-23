@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+html,
+body,
+h1,
+h2,
+h3,
+p,
+button,
+input,
+label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+.block-container {
+    max-width: 1250px;
+    padding-top: 3.2rem;
+}
+
+
+/* Sidebar: dark purple in both themes */
+
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #2A1670, #170C42);
+}
+
+[data-testid="stSidebar"] :is(h2,
+label p,
+[data-testid="stCaptionContainer"] p) {
+    color: #FFFFFF;
+}
+
+[data-testid="stSidebarUserContent"]::before {
+    content: "StockVision";
+    display: block;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #FFFFFF;
+    font-size: 1.7rem;
+    font-weight: 800;
+}
+
+[data-testid="stSidebar"] button {
+    background: #7C4DFF;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+}
+
+
+/* Banner */
+
+.hero {
+    background: var(--art) right center / auto 100% no-repeat, linear-gradient(120deg, #1C0F55, #35198C 55%, #6D3BE0);
+    border-radius: 22px;
+    padding: 2.4rem 2.8rem;
+    margin-bottom: 1.4rem;
+    box-shadow: 0 16px 36px rgba(76, 40, 190, 0.28);
+}
+
+.hero h1 {
+    color: #FFFFFF;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    margin: 0;
+    padding: 0;
+}
+
+.hero h1 b {
+    color: #A97BFF;
+}
+
+.hero p {
+    color: #DDD3FF;
+    margin: 0.4rem 0 0;
+    max-width: 60%;
+}
+
+
+/* Metric cards */
+
+.card {
+    position: relative;
+    background: var(--box);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 8px 24px rgba(92, 56, 200, 0.10);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card::after {
+    content: "↗";
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    line-height: 2.2rem;
+    text-align: center;
+    border-radius: 12px;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #B794FF, #6D3BE0);
+}
+
+.card span,
+.card small {
+    display: block;
+    color: var(--muted);
+}
+
+.card span {
+    font-weight: 600;
+    padding-right: 2.5rem;
+}
+
+.card strong {
+    display: block;
+    color: var(--text);
+    font-size: clamp(1.2rem, 2vw, 1.7rem);
+    font-weight: 800;
+    margin: 0.5rem 0 0.2rem;
+}
+
+
+/* Tabs and period buttons as pills */
+
+button[role="tab"] {
+    padding: 0.45rem 1.3rem;
+    margin-right: 0.5rem;
+    border-radius: 999px;
+    background: var(--box);
+}
+
+button[role="tab"][aria-selected="true"] {
+    background: linear-gradient(135deg, #8B5CF6, #6D3BE0);
+}
+
+button[role="tab"][aria-selected="true"] p {
+    color: #FFFFFF;
+}
+
+[data-testid="stRadio"] [role="radiogroup"] label {
+    background: var(--box);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.3rem 0.9rem;
+    margin-right: 0.4rem;
+}
+
+
+/* Charts, tables and buttons */
+
+[data-testid="stVegaLiteChart"],
+[data-testid="stPlotlyChart"] {
+    background: var(--box);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 0.8rem;
+    box-shadow: 0 8px 24px rgba(92, 56, 200, 0.10);
+}
+
+[data-testid="stImage"] img,
+[data-testid="stDataFrame"] {
+    border-radius: 16px;
+}
+
+[data-testid="stDownloadButton"] button {
+    border-radius: 999px;
+    border-color: #7C4DFF;
+}
+
+@media (max-width: 700px) {
+    .hero {
+        background: linear-gradient(120deg, #1C0F55, #6D3BE0);
+        padding: 1.6rem;
+    }
+    .hero p {
+        max-width: 100%;
+    }
+}
+
+
+/* Sidebar menu */
+
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-radius: 14px;
+    padding: 0.75rem 1rem;
+    margin: 0 0 0.3rem;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:hover,
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {
+    background: linear-gradient(135deg, #6D3BE0, #4B25B0);
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label>div:first-child:not(:only-child) {
+    display: none;
+}
+
+
+/* Dashboard sidebar */
+
+[data-testid="stSidebarUserContent"]::before {
+    content: "📈 StockVision";
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"],
+[data-testid="stSidebar"] [role="radiogroup"] {
+    width: 100%;
+}
+
+
+/* Show a gear instead of the three dots */
+
+[data-testid="stMainMenu"] button svg {
+    display: none;
+}
+
+[data-testid="stMainMenu"] button::after {
+    content: "⚙️";
+    font-size: 1.2rem;
+}
+
+
+/* Keep the price chart inside its card */
+
+[data-testid="stVegaLiteChart"] {
+    padding: 0;
+    overflow: hidden;
+}
+
+
+/* Sidebar menu buttons */
+
+[data-testid="stSidebar"] [class*="st-key-menu_"] button {
+    justify-content: flex-start;
+    background: transparent;
+    border: none;
+    border-radius: 14px;
+    padding: 0.75rem 1rem;
+    transition: background 0.2s;
+}
+
+[data-testid="stSidebar"] [class*="st-key-menu_"] button>div {
+    justify-content: flex-start;
+}
+
+[data-testid="stSidebar"] [class*="st-key-menu_"] button:hover {
+    background: rgba(255, 255, 255, 0.10);
+}
+
+[data-testid="stSidebar"] [class*="st-key-menu_"] button[data-testid="stBaseButton-primary"] {
+    background: linear-gradient(135deg, #8B5CF6, #5B2FD0);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Divider above the data options */
+
+[data-testid="stSidebar"] h2 {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 1.2rem;
+    margin-top: 0.8rem;
+    font-size: 1.1rem;
+}
